@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: var(--panel);
+  font-synthesis: none;
+}
+body {
+  min-width: 960px;
+}
+#root {
+  height: 100dvh;
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  font-size: 13px;
+  min-width: 0;
+  border-radius: 7px;
+  padding: 7px 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+button,
+select,
+input[type='checkbox'] {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  background: none;
+  border-color: transparent;
+  font-weight: 500;
+  color: var(--soft);
+}
+button:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+button[aria-pressed='true'],
+.current {
+  color: var(--accent);
+  background: var(--tint);
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button.primary,
+button.primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on);
+  padding-inline: 14px;
+  font-weight: 600;
+}
+button.danger,
+.warning {
+  color: #df6043;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+button svg {
+  flex: none;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+h3,
+.eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-weight: 650;
+  color: var(--soft);
+}
+p,
+small,
+label {
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+label input,
+label select {
+  color: var(--ink);
+}
+.row,
+.record,
+.appbar,
+.save,
+.warning,
+dialog header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.spacer,
+.expand {
+  flex: 1;
+  min-width: 0;
+}
+.appbar {
+  height: 60px;
+  flex: none;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 3px;
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: -0.8px;
+  font-weight: 720;
+  color: var(--ink);
+  gap: 10px;
+  padding: 4px;
+}
+.brand svg {
+  width: 30px;
+  height: 30px;
+}
+.projectName {
+  color: var(--ink);
+  max-width: 23vw;
+}
+.projectName span,
+.entry b,
+.clip {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.save {
+  font-size: 11px;
+  color: var(--soft);
+  margin-left: 7px;
+  gap: 4px;
+}
+.divider {
+  height: 20px;
+  border-left: 1px solid var(--line);
+  margin: 0 10px;
+}
+dialog {
+  background: var(--panel);
+  color: var(--ink);
+  width: 480px;
+  max-height: 85vh;
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 24px 90px #05172e40;
+}
+dialog::backdrop {
+  background: #07112c66;
+  backdrop-filter: blur(3px);
+}
+dialog header,
+dialog p {
+  margin-bottom: 16px;
+}
+.records {
+  margin-block: 16px;
+  max-height: 45vh;
+  overflow: auto;
+}
+.record {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  text-align: left;
+  flex: 1;
+  color: var(--ink);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.center {
+  margin: auto;
+}
+output,
+.warning {
+  background: var(--panel);
+  padding: 10px 18px;
+}
+output {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--panel);
+  border-radius: 9px;
+  pointer-events: none;
+  z-index: 10;
+}
+body:has(dialog[open]) output {
+  display: none;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
